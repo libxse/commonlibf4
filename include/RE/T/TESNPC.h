@@ -71,9 +71,10 @@ namespace RE
 
 		[[nodiscard]] bool ContainsKeyword(std::string_view a_editorID) const;
 
-		[[nodiscard]] static BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>>& GetAlternateHeadPartListMap()
+		[[nodiscard]] static BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>*>& GetAlternateHeadPartListMap()
 		{
-			static REL::Relocation<BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>>*> map{ ID::TESNPC::AlternateHeadPartListMap, -0x8 };
+			// NG/AE ID 2662368 points at the entries field (map+0x28); values are pointers to BSTArray<BGSHeadPart*>.
+			static REL::Relocation<BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>*>*> map{ ID::TESNPC::AlternateHeadPartListMap, -0x28 };
 			return *map;
 		}
 
@@ -82,8 +83,8 @@ namespace RE
 			if (a_alternate && UsingAlternateHeadPartList()) {
 				auto&      map = GetAlternateHeadPartListMap();
 				const auto it = map.find(this);
-				if (it != map.end()) {
-					return { it->second.data(), it->second.size() };
+				if (it != map.end() && it->second) {
+					return { it->second->data(), it->second->size() };
 				} else {
 					return {};
 				}
