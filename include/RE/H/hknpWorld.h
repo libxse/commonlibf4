@@ -89,22 +89,22 @@ namespace RE
 			func(this, a_ids, a_idCount, a_additionMode, a_additionFlags);
 		}
 
-		hknpBodyId& CreateBody(const hknpBodyCinfo& a_cInfo, AdditionMode a_additionMode = AdditionMode::kAddBodyNow, hkFlags<AdditionFlagsEnum, std::uint8_t> a_additionFlags = AdditionFlagsEnum::kNoFlags)
+		hknpBodyId CreateBody(const hknpBodyCinfo& a_cInfo, AdditionMode a_additionMode = AdditionMode::kAddBodyNow, hkFlags<AdditionFlagsEnum, std::uint8_t> a_additionFlags = AdditionFlagsEnum::kNoFlags)
 		{
-			using func_t = hknpBodyId&(hknpWorld*, hknpBodyId&, const hknpBodyCinfo&, AdditionMode, hkFlags<AdditionFlagsEnum, std::uint8_t>);
+			using func_t = hknpBodyId*(hknpWorld*, hknpBodyId*, const hknpBodyCinfo&, AdditionMode, hkFlags<AdditionFlagsEnum, std::uint8_t>);
 			static REL::Relocation<func_t> func{ ID::hknpWorld::CreateBody };
 
 			hknpBodyId bodyId;
-			return func(this, bodyId, a_cInfo, a_additionMode, a_additionFlags);
+			return *func(this, &bodyId, a_cInfo, a_additionMode, a_additionFlags);
 		}
 
-		hknpMotionId& CreateMotion(const hknpMotionCinfo& a_cInfo)
+		hknpMotionId CreateMotion(const hknpMotionCinfo& a_cInfo)
 		{
-			using func_t = hknpMotionId&(hknpWorld*, hknpMotionId&, const hknpMotionCinfo&);
+			using func_t = hknpMotionId*(hknpWorld*, hknpMotionId*, const hknpMotionCinfo&);
 			static REL::Relocation<func_t> func{ ID::hknpWorld::CreateMotion };
 
 			hknpMotionId motionId;
-			return func(this, motionId, a_cInfo);
+			return *func(this, &motionId, a_cInfo);
 		}
 
 		void DisableBodyFlags(hknpBodyId a_bodyId, hknpCollisionFlags a_enabledFlags, RebuildCachesMode a_cacheBehavior = RebuildCachesMode::kRebuild)
