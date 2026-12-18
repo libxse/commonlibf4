@@ -491,12 +491,12 @@ namespace RE
 
 			void SetAttributeOffset(Vertex::Attribute a_attribute, std::uint32_t a_offset)
 			{
-				if (a_attribute != Vertex::Attribute::VA_POSITION) {
-					const uint64_t lhs = static_cast<uint64_t>(a_offset) << (4 * static_cast<uint8_t>(a_attribute) + 2);
-					const uint64_t rhs = desc & ~static_cast<uint64_t>(15 << (4 * static_cast<uint8_t>(a_attribute) + 4));
-
-					desc = lhs | rhs;
+				if (a_attribute == Vertex::Attribute::VA_POSITION || a_attribute >= Vertex::Attribute::VA_COUNT) {
+					return;
 				}
+
+				const auto shift = 4u * static_cast<std::uint32_t>(a_attribute) + 2u;
+				desc = (desc & ~(0x3CULL << shift)) | (static_cast<std::uint64_t>(a_offset & 0x3Cu) << shift);
 			}
 
 			void ClearAttributeOffsets()
@@ -511,12 +511,13 @@ namespace RE
 
 			void SetFlags(Vertex::Flags a_flags)
 			{
-				desc |= (static_cast<uint64_t>(a_flags) << 44) | (desc & Vertex::Masks::DESC_MASK_FLAGS);
+				constexpr std::uint64_t mask = 0xFFFFULL << 44;
+				desc = (desc & ~mask) | (static_cast<std::uint64_t>(a_flags) << 44);
 			}
 
-			[[nodiscard]] std::uint32_t GetSize()
+			[[nodiscard]] std::uint32_t GetSize() const
 			{
-				return (desc & 0xF) * 4;
+				return static_cast<std::uint32_t>(desc & 0xFULL) * 4u;
 			}
 
 			// members
