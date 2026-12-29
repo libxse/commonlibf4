@@ -87,6 +87,9 @@ namespace RE
 			return GetMenuOpen(T::MENU_NAME);
 		}
 
+		[[nodiscard]] bool IsFreezeFrameMenuBackgroundActive() const noexcept { return freezeFrameMenuBG != 0; }
+		[[nodiscard]] bool IsFreezeFramePauseActive() const noexcept { return freezeFramePause != 0; }
+
 		void RefreshCursor()
 		{
 			using func_t = decltype(&UI::RefreshCursor);

@@ -1,10 +1,12 @@
 #pragma once
 
+#include "RE/B/BGSDirectionalAmbientLightingColors.h"
 #include "RE/B/BSContainer.h"
 #include "RE/B/BSSpinLock.h"
 #include "RE/B/BSTArray.h"
 #include "RE/B/BSTHashMap.h"
 #include "RE/B/BSTSmartPointer.h"
+#include "RE/N/NiColor.h"
 #include "RE/N/NiPointer.h"
 #include "RE/T/TESForm.h"
 #include "RE/T/TESFullName.h"
@@ -220,12 +222,16 @@ namespace RE
 			return func(this);
 		}
 
-		EXTERIOR_DATA*              GetCoordinates() const;
-		[[nodiscard]] TESWaterForm* GetWaterType() const noexcept;
-		[[nodiscard]] bool          HasWater() const noexcept { return cellFlags.all(Flag::kHasWater); }
-		[[nodiscard]] bool          IsAttached() const noexcept { return cellState == CELL_STATE::kAttached; }
-		[[nodiscard]] bool          IsExterior() const noexcept { return !IsInterior(); }
-		[[nodiscard]] bool          IsInterior() const noexcept { return cellFlags.all(Flag::kInterior); }
+		EXTERIOR_DATA*               GetCoordinates() const;
+		[[nodiscard]] INTERIOR_DATA* GetInteriorData() const noexcept;
+		[[nodiscard]] NiColor        GetDirectionalLightColor() const noexcept;
+		[[nodiscard]] std::uint32_t  GetDirectionalAmbientPackedColor(BGSDirectionalAmbientLightingColors::ColorIndex a_index) const noexcept;
+		[[nodiscard]] float          GetDirectionalAmbientFresnel() const noexcept;
+		[[nodiscard]] TESWaterForm*  GetWaterType() const noexcept;
+		[[nodiscard]] bool           HasWater() const noexcept { return cellFlags.all(Flag::kHasWater); }
+		[[nodiscard]] bool           IsAttached() const noexcept { return cellState == CELL_STATE::kAttached; }
+		[[nodiscard]] bool           IsExterior() const noexcept { return !IsInterior(); }
+		[[nodiscard]] bool           IsInterior() const noexcept { return cellFlags.all(Flag::kInterior); }
 
 		void ForEachReference(std::function<BSContainer::ForEachResult(TESObjectREFR*)> a_callback);
 		void ForEachReferenceInRange(const NiPoint3& a_origin, float a_radius, std::function<BSContainer::ForEachResult(TESObjectREFR*)> a_callback);

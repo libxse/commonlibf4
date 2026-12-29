@@ -18,6 +18,12 @@ namespace RE
 			kColorCount = 0x7
 		};
 
+		[[nodiscard]] std::uint32_t GetPackedColor(ColorIndex a_index) const noexcept
+		{
+			const auto index = std::to_underlying(a_index);
+			return index < std::size(colorValues) ? colorValues[index] : 0;
+		}
+
 		// members
 		std::uint32_t colorValues[7];  // 00
 		float         fresnelPower;    // 1C

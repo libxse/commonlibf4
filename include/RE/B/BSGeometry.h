@@ -28,6 +28,18 @@ namespace RE
 		BSGeometry();
 		virtual ~BSGeometry();  // NOLINT(modernize-use-override) 00
 
+		[[nodiscard]] BSGraphics::VertexDesc GetVertexDescriptor() const noexcept
+		{
+			if (!rendererData) {
+				return vertexDesc;
+			}
+
+			// The renderer keeps its active descriptor at the start of the geometry data.
+			BSGraphics::VertexDesc result;
+			std::memcpy(&result, rendererData, sizeof(result));
+			return result;
+		}
+
 		// add
 		virtual void                      UpdatePropertyControllers(NiUpdateData& a_data);  // 3A
 		virtual BSGeometrySegmentData*    GetSegmentData();                                 // 3B

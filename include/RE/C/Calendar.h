@@ -37,6 +37,11 @@ namespace RE
 			return *singleton;
 		}
 
+		[[nodiscard]] float         GetCurrentGameTime() const noexcept;
+		[[nodiscard]] std::int32_t  GetGameDay() const noexcept;
+		[[nodiscard]] std::uint32_t GetGameDaysPassed() const noexcept;
+		[[nodiscard]] float         GetGameHour() const noexcept;
+		[[nodiscard]] std::uint32_t GetGameYear() const noexcept;
 		[[nodiscard]] float         GetHoursPassed() const noexcept;
 		[[nodiscard]] std::uint32_t GetMonth() const noexcept;
 
