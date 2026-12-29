@@ -192,6 +192,9 @@ namespace RE
 			return func(this, a_cull);
 		}
 
+		[[nodiscard]] TESWorldSpace* GetWorldSpace() const noexcept { return IsExterior() ? worldSpace : nullptr; }
+		[[nodiscard]] bool           GetPersistentCell() const noexcept { return (formFlags & (1u << 10)) != 0; }
+
 		void UpdateAllRefsLoaded()
 		{
 			using func_t = decltype(&TESObjectCELL::UpdateAllRefsLoaded);
