@@ -9,6 +9,8 @@ namespace RE
 	class BSShaderPropertyLightData
 	{
 	public:
+		[[nodiscard]] std::uint32_t GetNumberofLights() const { return lightList.size(); }
+
 		// members
 		std::uint32_t      lightListFence;    // 00
 		std::uint32_t      shadowAccumFlags;  // 04

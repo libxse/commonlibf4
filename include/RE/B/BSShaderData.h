@@ -12,6 +12,7 @@ namespace RE
 {
 	class BSEffectShaderPropertyColorController;
 	class BSEffectShaderPropertyFloatController;
+	class BSLightingShaderProperty;
 	class BSLightingShaderPropertyColorController;
 	class BSLightingShaderPropertyFloatController;
 	class BSLightingShaderPropertyUShortController;
@@ -35,6 +36,9 @@ namespace RE
 			kSky = 0x3,
 			kTallGrass = 0x4
 		};
+
+		void SetupAlphaProperty(NiAlphaProperty* a_property) const;
+		void SetupTexturesLightingShader(BSLightingShaderProperty* a_property);
 
 		// members
 		REX::TEnumSet<LightingShaderEnum, std::int32_t>             lightingShader;                                 // 004
