@@ -5,6 +5,7 @@
 #include "RE/B/BSPointerHandle.h"
 #include "RE/B/BSTArray.h"
 #include "RE/B/BSTTuple.h"
+#include "RE/E/ExtraDataList.h"
 #include "RE/N/NiPoint3.h"
 #include "RE/N/NiPointer.h"
 #include "RE/P/PowerUtils.h"
@@ -239,6 +240,18 @@ namespace RE
 			using func_t = decltype(&Workshop::FreeBuild);
 			static REL::Relocation<func_t> func{ ID::Workshop::FreeBuild };
 			return func();
+		}
+
+		[[nodiscard]] inline std::int32_t GetPowerRating(const TESObjectREFR& a_workshop)
+		{
+			const auto list = a_workshop.extraList.get();
+			if (!list) {
+				return 0;
+			}
+
+			const BSAutoReadLock lock{ list->extraRWLock };
+			const auto           extra = static_cast<const ExtraData*>(list->extraData.GetByType(ExtraData::TYPE));
+			return extra ? extra->powerRating : 0;
 		}
 
 		[[nodiscard]] inline WorkshopMenuNode* GetSelectedWorkshopMenuNode(std::uint32_t a_row, std::uint32_t& a_column)

@@ -37,6 +37,9 @@ namespace RE
 		class ListObjectivesAccess;
 		class ListStagesAccess;
 
+		[[nodiscard]] std::uint32_t      GetCurrentStage() const noexcept { return currentStage; }
+		[[nodiscard]] BGSQuestObjective* GetObjective(std::uint32_t a_index) const noexcept;
+
 		bool SetStage(std::uint16_t a_stage)
 		{
 			using func_t = decltype(&TESQuest::SetStage);

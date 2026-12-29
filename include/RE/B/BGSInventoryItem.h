@@ -280,6 +280,8 @@ namespace RE
 		}
 
 		[[nodiscard]] std::uint32_t GetCount() const noexcept;
+		[[nodiscard]] std::uint32_t GetEquippedCount() const noexcept;
+		[[nodiscard]] bool          IsAnyStackFlagged(Stack::Flag a_flag) const noexcept;
 		[[nodiscard]] Stack*        GetStackByID(std::uint32_t a_stackID) const
 		{
 			auto iter = stackData.get();

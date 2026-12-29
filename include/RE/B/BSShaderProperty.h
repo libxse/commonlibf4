@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BSFixedString.h"
+#include "RE/B/BSShaderMaterial.h"
 #include "RE/B/BSSpinLock.h"
 #include "RE/N/NiShadeProperty.h"
 
@@ -9,7 +10,6 @@ namespace RE
 	class BSEffectShaderData;
 	class BSRenderPass;
 	class BSShaderAccumulator;
-	class BSShaderMaterial;
 	class NiTexture;
 
 	class __declspec(novtable) BSShaderProperty :
@@ -140,6 +140,22 @@ namespace RE
 		virtual std::uint32_t        DetermineUtilityShaderDecl() const { return 0; }                                                          // 3D
 		virtual std::uint32_t        GetMaterialType() const { return 0; }                                                                     // 3E
 		virtual void                 DoClearRenderPasses() { return; }                                                                         // 3F
+
+		void SetTexCoordOffset(const NiPoint2& a_offset)
+		{
+			auto& offsets = material->texCoordOffset;
+			if (offsets[0] == NiPoint2::ZERO && offsets[1] == NiPoint2::ZERO && a_offset != NiPoint2::ZERO) {
+				lastRenderPassState = std::numeric_limits<std::int32_t>::max();
+			}
+			offsets[0] = a_offset;
+			offsets[1] = a_offset;
+		}
+
+		void SetTexCoordScale(const NiPoint2& a_scale)
+		{
+			material->texCoordScale[0] = a_scale;
+			material->texCoordScale[1] = a_scale;
+		}
 
 		void SetMaterial(BSShaderMaterial* a_material, bool a_unique)
 		{
