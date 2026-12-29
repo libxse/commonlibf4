@@ -3,6 +3,7 @@
 #include "RE/B/BGSMessageIcon.h"
 #include "RE/B/BGSModelMaterialSwap.h"
 #include "RE/B/BaseFormComponent.h"
+#include "RE/S/SEX.h"
 #include "RE/T/TESIcon.h"
 #include "RE/T/TESModelRDT.h"
 
@@ -14,6 +15,14 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::TESBipedModelForm };
 		static constexpr auto VTABLE{ VTABLE::TESBipedModelForm };
+
+		[[nodiscard]] BGSModelMaterialSwap* GetWorldModelForSex(SEX a_sex) noexcept
+		{
+			if (a_sex == SEX::kFemale && !worldModel[1].model.empty()) {
+				return &worldModel[1];
+			}
+			return &worldModel[0];
+		}
 
 		// members
 		BGSModelMaterialSwap worldModel[2];       // 008
