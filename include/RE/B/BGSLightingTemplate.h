@@ -14,6 +14,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSLightingTemplate };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kLGTM };
 
+		[[nodiscard]] std::uint32_t GetDirectionalAmbientPackedColor(BGSDirectionalAmbientLightingColors::ColorIndex a_index) const noexcept
+		{
+			return directionalAmbientLightingColors.GetPackedColor(a_index);
+		}
+
+		[[nodiscard]] float GetDirectionalAmbientFresnel() const noexcept { return directionalAmbientLightingColors.fresnelPower; }
+
 		// members
 		INTERIOR_DATA                       data;                              // 20
 		BGSGodRays*                         godRays;                           // B0
