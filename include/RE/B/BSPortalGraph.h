@@ -1,17 +1,25 @@
 #pragma once
 
-#include "RE/B/BSOcclusionShape.h"
-#include "RE/B/BSPortal.h"
+#include "RE/B/BSTArray.h"
+#include "RE/N/NiNode.h"
+#include "RE/N/NiPointer.h"
 #include "RE/N/NiTPointerList.h"
 
 namespace RE
 {
+	class BSMultiBoundRoom;
+	class BSOcclusionShape;
+	class BSPortal;
+
 	class __declspec(novtable) alignas(0x8) BSPortalGraph :
 		public NiRefObject  // 00
 	{
 	public:
 		inline static constexpr auto RTTI{ RTTI::BSPortalGraph };
 		inline static constexpr auto VTABLE{ VTABLE::BSPortalGraph };
+
+		[[nodiscard]] NiAVObject*   GetAlwaysRenderAt(std::uint32_t a_index) const noexcept { return a_index < alwayRenderChildren.size() ? alwayRenderChildren[a_index].get() : nullptr; }
+		[[nodiscard]] std::uint32_t GetAlwaysRenderArrayCount() const noexcept { return alwayRenderChildren.size(); }
 
 		// members
 		NiTPointerList<BSOcclusionShape*>                            occluderList;             // 10
