@@ -14,8 +14,9 @@ namespace RE
 		class StackFrame
 		{
 		public:
-			[[nodiscard]] std::uint32_t GetPageForFrame() const;
-			[[nodiscard]] Variable&     GetStackFrameVariable(std::uint32_t a_index, std::uint32_t a_pageHint) const;
+			[[nodiscard]] std::uint32_t                GetPageForFrame() const;
+			[[nodiscard]] Variable&                    GetStackFrameVariable(std::uint32_t a_index, std::uint32_t a_pageHint) const;
+			[[nodiscard]] std::optional<std::uint32_t> GetSourceLine() const;
 
 			// members
 			Stack*                          parent;             // 00
